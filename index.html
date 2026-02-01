@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026衆院選 中盤情勢ダッシュボード | #AI政治部</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #020617; color: #f8fafc; }
+        .glass-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .accent-gradient { background: linear-gradient(135deg, #e11d48 0%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 border-l-4 border-rose-600 pl-6">
+            <div class="flex items-center gap-2 text-rose-500 font-black tracking-tighter mb-2">
+                <i class="fas fa-shield-halved animate-pulse"></i>
+                <span>URGENT REPORT: ASAHI 370k POLL</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black mb-4 italic leading-tight">
+                「自維」3分の2突破。<br>
+                <span class="accent-gradient">310議席超の歴史的衝撃</span>
+            </h1>
+            <p class="text-slate-400 font-medium">朝日新聞情勢調査（2026年2月1日）議席推計値に基づく緊急分析</p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="glass-card p-8 rounded-[2rem] border-t-4 border-rose-600 shadow-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase mb-2">与党（自民＋維新）推計</p>
+                <div class="text-5xl font-black text-rose-500 mb-2">324</div>
+                <p class="text-xs text-slate-400 leading-relaxed">憲法改正の発議が可能となる「310」の壁を大きく突破</p>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] border-t-4 border-blue-500 shadow-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase mb-2">中道改革連合</p>
+                <div class="text-5xl font-black text-blue-500 mb-2">74</div>
+                <p class="text-xs text-slate-400 leading-relaxed">公示前167から激減。合流の拒否反応が数字に直撃</p>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] border-t-4 border-cyan-400 shadow-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase mb-2">第三極（参政・みらい）</p>
+                <div class="text-5xl font-black text-cyan-400 mb-2">18</div>
+                <p class="text-xs text-slate-400 leading-relaxed">両党合わせ約20。合理的リベラルと保守不満層が結集</p>
+            </div>
+        </div>
+
+        <!-- Main Chart -->
+        <div class="glass-card p-8 rounded-[3rem] mb-12">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-black flex items-center gap-2">
+                    <i class="fas fa-chart-bar text-amber-400"></i>
+                    議席推計：公示前 vs 推計値
+                </h3>
+            </div>
+            <div class="h-[400px]">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="space-y-6">
+                <div class="bg-slate-900/40 p-6 rounded-2xl border-l-4 border-rose-500">
+                    <h4 class="font-bold text-rose-500 mb-2">自民党：単独300うかがう圧勝劇</h4>
+                    <p class="text-sm text-slate-400">
+                        小選挙区で210超。高市人気の「空中戦」と、地方の「組織固め」が完璧に噛み合っています。
+                    </p>
+                </div>
+                <div class="bg-slate-900/40 p-6 rounded-2xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-blue-500 mb-2">中道：瓦解が生んだ「空白」</h4>
+                    <p class="text-sm text-slate-400">
+                        中道改革連合の議席半減は、反自民の受け皿が崩壊したことを意味します。その票が「みらい」や「参政」へ流出。
+                    </p>
+                </div>
+            </div>
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-950 p-8 rounded-[2.5rem] border border-indigo-500/20">
+                <h4 class="text-xl font-black mb-4 italic flex items-center gap-2">
+                    <i class="fas fa-eye text-amber-400"></i>
+                    K記者の眼：改憲スケジュール始動
+                </h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    自公維で324議席という数字は、もはや「議論」を必要としない強固な基盤です。高市総理が掲げる「強い日本」に向けた憲法改正への最短距離が見えました。このカオスな多党化こそが、結果として「安定の自民」を利する逆説的な結末を生んでいます。
+                </p>
+            </div>
+        </div>
+
+        <footer class="text-center text-slate-700 text-[10px] tracking-[0.5rem] py-10 uppercase border-t border-slate-900">
+            #AI POLITICAL DEPT // 2026 ELECTION DASHBOARD
+        </footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        const data = {
+            labels: ['自民', '中道', '維新', '国民', '参政', 'みらい', '共産', 'れいわ'],
+            datasets: [
+                {
+                    label: '公示前',
+                    data: [198, 167, 34, 27, 2, 0, 8, 8],
+                    backgroundColor: '#334155',
+                    borderRadius: 5,
+                },
+                {
+                    label: '朝日推計(中心値)',
+                    data: [292, 74, 32, 29, 10, 8, 7, 4],
+                    backgroundColor: [
+                        '#e11d48', '#3b82f6', '#22c55e', '#f59e0b', 
+                        '#d946ef', '#06b6d4', '#6366f1', '#ec4899'
+                    ],
+                    borderRadius: 5,
+                }
+            ]
+        };
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: { color: '#94a3b8', font: { size: 12 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
